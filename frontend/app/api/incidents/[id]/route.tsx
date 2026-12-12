@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { serverApiFetch } from "@/lib/server-api";
+import { routeApiFetch } from "@/lib/server-api";
 
 interface IncidentRouteProps {
   params: Promise<{ id: string }>;
@@ -14,7 +14,7 @@ export async function PUT(
   try {
     const body = await request.json();
 
-    const incident = await serverApiFetch(
+    const incident = await routeApiFetch(
       `/api/v1/incidents/${id}`,
       {
         method: "PUT",

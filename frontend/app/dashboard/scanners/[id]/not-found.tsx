@@ -8,7 +8,7 @@ export default function ScannerNotFound() {
       </h1>
 
       <p className="mt-2 max-w-md text-sm text-gray-500">
-        The scanner you're looking for doesn't exist or may have
+        The scanner you&apos;re looking for doesn&apos;t exist or may have
         been removed.
       </p>
 

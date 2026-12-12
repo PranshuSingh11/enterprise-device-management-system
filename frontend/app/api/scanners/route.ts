@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 
-import { serverApiFetch } from "@/lib/server-api";
+import { routeApiFetch } from "@/lib/server-api";
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
 
-    const scanner = await serverApiFetch("/api/v1/scanners", {
+    const scanner = await routeApiFetch("/api/v1/scanners", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

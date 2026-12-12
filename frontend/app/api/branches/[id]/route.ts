@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { serverApiFetch } from "@/lib/server-api";
+import { routeApiFetch } from "@/lib/server-api";
 
 import type { BranchListResponse } from "@/types/branch";
 
@@ -18,7 +18,7 @@ export async function PUT(
   try {
     const body = await request.json();
 
-    const branch = await serverApiFetch(
+    const branch = await routeApiFetch(
       `/api/v1/branches/${id}`,
       {
         method: "PUT",
@@ -58,7 +58,7 @@ export async function DELETE(
   const { id } = await params;
 
   try {
-    await serverApiFetch(`/api/v1/branches/${id}`, {
+    await routeApiFetch(`/api/v1/branches/${id}`, {
       method: "DELETE",
     });
 

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { serverApiFetch } from "@/lib/server-api";
+import { routeApiFetch } from "@/lib/server-api";
 
 interface ScannerRouteProps {
   params: Promise<{
@@ -17,7 +17,7 @@ export async function PUT(
   try {
     const body = await request.json();
 
-    const scanner = await serverApiFetch(
+    const scanner = await routeApiFetch(
       `/api/v1/scanners/${id}`,
       {
         method: "PUT",
@@ -65,7 +65,7 @@ export async function DELETE(
   const { id } = await params;
 
   try {
-    await serverApiFetch(`/api/v1/scanners/${id}`, {
+    await routeApiFetch(`/api/v1/scanners/${id}`, {
       method: "DELETE",
     });
 

@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 interface BranchFormProps {
   branch?: {
@@ -174,12 +175,10 @@ export default function BranchForm({
       </div>
 
       <div className="flex justify-end gap-3 border-t pt-5">
-        <a
-          href="/dashboard/branches"
-          className="rounded-md border px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
-        >
-          Cancel
-        </a>
+        
+        <Link href="/dashboard/branches/">
+ Cancel
+</Link>
 
         <button
           type="submit"

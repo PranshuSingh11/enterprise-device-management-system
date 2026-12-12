@@ -4,6 +4,7 @@ import type { DashboardSummary } from "@/types/dashboard";
 import type { IncidentListResponse } from "@/types/incident";
 import StatusBadge from "@/components/ui/StatusBadge";
 import PriorityBadge from "@/components/ui/PriorityBadge";
+import Link from "next/link";
 
 export default async function DashboardPage() {
   const summary = await serverApiFetch<DashboardSummary>(
@@ -67,12 +68,11 @@ export default async function DashboardPage() {
       </p>
     </div>
 
-    <a
-      href="/dashboard/incidents"
-      className="text-sm font-medium text-blue-600 hover:text-blue-700"
-    >
-      View all
-    </a>
+    <Link href="/dashboard/incidents/">
+  View all
+</Link>
+
+   
   </div>
 
   <div className="divide-y">
