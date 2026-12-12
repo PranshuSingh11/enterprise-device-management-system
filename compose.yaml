@@ -1,0 +1,80 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: edms-postgres
+    env_file:
+      - .env.postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    networks:
+      - edms-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  migrate:
+    image: edms-backend:1.0
+    container_name: edms-migrate
+    env_file:
+      - ./backend/.env.docker
+    command: ["alembic", "upgrade", "head"]
+    networks:
+      - edms-network
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: edms-backend:1.0
+    container_name: edms-backend
+    env_file:
+      - ./backend/.env.docker
+    ports:
+      - "127.0.0.1:8001:8000"
+    networks:
+      - edms-network
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/ready', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: edms-frontend:1.0
+    container_name: edms-frontend
+    environment:
+      API_URL: http://edms-backend:8000
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks:
+      - edms-network
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+    name: edms-postgres-data
+
+networks:
+  edms-network:
+    name: edms-network

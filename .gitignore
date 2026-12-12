@@ -6,6 +6,8 @@ venv/
 
 # Environment variables
 .env
+.env.*
+!.env.example
 .env.local
 
 # Node
@@ -15,3 +17,10 @@ node_modules/
 # IDE
 .vscode/
 .idea/
+
+.env.postgres
+backups/
+*.dump
+
+!.env.example
+!.env.postgres.example
