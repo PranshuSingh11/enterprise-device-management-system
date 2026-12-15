@@ -1,0 +1,8 @@
+services:
+  migrate:
+    env_file:
+      - ./backend/.env.cloud
+
+  backend:
+    env_file:
+      - ./backend/.env.cloud
